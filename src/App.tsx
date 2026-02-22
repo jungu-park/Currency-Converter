@@ -84,7 +84,11 @@ const App = () => {
         loading: lang === 'ko' ? '환율 정보를 불러오는 중입니다...' : 'Loading latest rates...',
         errorTitle: lang === 'ko' ? '환율情報を 불러오는 데 실패했습니다.' : 'Failed to load exchange rates.',
         retry: lang === 'ko' ? '다시 시도' : 'Retry',
-        thankYou: lang === 'ko' ? '후원해 주셔서 진심으로 감사합니다! 🎉' : 'Thank you so much for your donation! 🎉'
+        thankYou: lang === 'ko' ? '후원해 주셔서 진심으로 감사합니다! 🎉' : 'Thank you so much for your donation! 🎉',
+        about: lang === 'ko' ? '웹페이지 설명' : 'About',
+        usage: lang === 'ko' ? '사용법' : 'Usage',
+        privacy: lang === 'ko' ? '개인정보처리방침' : 'Privacy Policy',
+        terms: lang === 'ko' ? '이용약관' : 'Terms & Conditions'
     };
 
     const paypalCreateOrder = (_data: any, actions: any) => {
@@ -362,19 +366,20 @@ const App = () => {
                 </div>
 
                 <footer>
-                    <button className="footer-link" onClick={() => setModalType('about')}>웹페이지 설명</button>
-                    <button className="footer-link" onClick={() => setModalType('usage')}>사용법</button>
-                    <button className="footer-link" onClick={() => setModalType('privacy')}>개인정보처리방침</button>
-                    <button className="footer-link" onClick={() => setModalType('terms')}>이용약관</button>
+                    <button className="footer-link" onClick={() => setModalType('about')}>{t.about}</button>
+                    <button className="footer-link" onClick={() => setModalType('usage')}>{t.usage}</button>
+                    <button className="footer-link" onClick={() => setModalType('privacy')}>{t.privacy}</button>
+                    <button className="footer-link" onClick={() => setModalType('terms')}>{t.terms}</button>
                     <div className="copyright">© 2026 Global Currency Converter. All rights reserved.</div>
                 </footer>
 
                 {modalType && (
-                    <LegalInfo type={modalType} onClose={() => setModalType(null)} />
+                    <LegalInfo type={modalType} lang={lang} onClose={() => setModalType(null)} />
                 )}
 
             </div>
         </PayPalScriptProvider>
+
     );
 };
 

@@ -2,11 +2,12 @@ import { FC } from 'react';
 
 interface LegalInfoProps {
     type: 'about' | 'usage' | 'privacy' | 'terms';
+    lang: string;
     onClose: () => void;
 }
 
-export const LegalInfo: FC<LegalInfoProps> = ({ type, onClose }) => {
-    const content = {
+export const LegalInfo: FC<LegalInfoProps> = ({ type, lang, onClose }) => {
+    const contentKo = {
         about: {
             title: '웹페이지 설명 (About)',
             body: `
@@ -52,7 +53,53 @@ export const LegalInfo: FC<LegalInfoProps> = ({ type, onClose }) => {
         }
     };
 
-    const activeContent = content[type];
+    const contentEn = {
+        about: {
+            title: 'About the Webpage',
+            body: `
+                <p><strong>Global Currency Converter</strong> is a web service providing real-time exchange rate information for major global currencies.</p>
+                <p>This service is designed for users to perform currency conversions quickly and accurately, providing reliable information based on the latest market data.</p>
+                <ul>
+                    <li>Support for over 30 major global currencies</li>
+                    <li>Real-time exchange rate updates</li>
+                    <li>User-friendly interface (Dark/Light mode support)</li>
+                    <li>Historical exchange rate trend charts</li>
+                </ul>
+            `
+        },
+        usage: {
+            title: 'Usage Guide',
+            body: `
+                <ol>
+                    <li><strong>Enter Amount:</strong> Type the amount you want to convert in the top input field.</li>
+                    <li><strong>Select Currencies:</strong> Choose the base and target currencies from the 'From' and 'To' dropdown menus.</li>
+                    <li><strong>Check Result:</strong> The conversion result with the real-time rate will be displayed immediately.</li>
+                    <li><strong>View Charts:</strong> Use the charts at the bottom to see trends over 1 week, 1 month, or 1 year.</li>
+                    <li><strong>Change Theme:</strong> Click the sun/moon icon at the top right to switch between Dark and Light modes.</li>
+                </ol>
+            `
+        },
+        privacy: {
+            title: 'Privacy Policy',
+            body: `
+                <p>We value your privacy and comply with relevant regulations.</p>
+                <p><strong>1. Data Collection:</strong> This service can be used without registration. We do not collect direct personal information like names or contact details.</p>
+                <p><strong>2. Cookies and Ads:</strong> We may display ads through Google AdSense. Google uses cookies to serve personalized ads based on your visits. You can opt-out in Google Ad settings.</p>
+                <p><strong>3. Data Security:</strong> Exchange rate data is processed anonymously via external APIs. Your input values are not stored on our server.</p>
+            `
+        },
+        terms: {
+            title: 'Terms of Use & Disclaimer',
+            body: `
+                <p><strong>1. Service Use:</strong> This service is for informational purposes only.</p>
+                <p><strong>2. Data Accuracy:</strong> Exchange rates may differ slightly from actual market prices and may be delayed. Always check with a financial institution for final rates.</p>
+                <p><strong>3. Limitation of Liability:</strong> We are not responsible for any direct or indirect losses resulting from the use of information provided by this service.</p>
+                <p><strong>4. Copyright:</strong> The website design and code are protected by copyright law.</p>
+            `
+        }
+    };
+
+    const activeContent = lang === 'ko' ? contentKo[type] : contentEn[type];
 
     return (
         <div className="modal-overlay" onClick={onClose}>
