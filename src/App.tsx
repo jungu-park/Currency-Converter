@@ -22,6 +22,8 @@ const currencyNamesKo: Record<string, string> = {
     "TRY": "터키 리라", "USD": "미국 달러", "ZAR": "남아프리카 랜드"
 };
 
+import { LegalInfo } from './components/LegalInfo';
+
 const App = () => {
     const [lang, setLang] = useState('en');
     const [isDark, setIsDark] = useState(true);
@@ -31,6 +33,7 @@ const App = () => {
     const [donationAmount, setDonationAmount] = useState('3');
     const [isDonationSuccess, setIsDonationSuccess] = useState(false);
     const [timeFrame, setTimeFrame] = useState<TimeFrame>('1M');
+    const [modalType, setModalType] = useState<'about' | 'usage' | 'privacy' | 'terms' | null>(null);
 
     const { rates, currencies, loading, error, refetch } = useCurrencyData();
     const { chartData, loading: chartLoading, error: chartError } = useHistoricalData(fromCurrency, toCurrency, timeFrame);
@@ -355,7 +358,20 @@ const App = () => {
                         />
                     </div>
 
+
                 </div>
+
+                <footer>
+                    <button className="footer-link" onClick={() => setModalType('about')}>웹페이지 설명</button>
+                    <button className="footer-link" onClick={() => setModalType('usage')}>사용법</button>
+                    <button className="footer-link" onClick={() => setModalType('privacy')}>개인정보처리방침</button>
+                    <button className="footer-link" onClick={() => setModalType('terms')}>이용약관</button>
+                    <div className="copyright">© 2026 Global Currency Converter. All rights reserved.</div>
+                </footer>
+
+                {modalType && (
+                    <LegalInfo type={modalType} onClose={() => setModalType(null)} />
+                )}
 
             </div>
         </PayPalScriptProvider>

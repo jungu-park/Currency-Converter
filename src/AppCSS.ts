@@ -407,4 +407,131 @@ header {
     gap: 12px;
   }
 }
+
+    /* Footer Styling */
+    footer {
+        width: 100%;
+        max-width: 600px;
+        margin-top: 40px;
+        padding: 20px 0;
+        border-top: 1px solid var(--card-border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .footer-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        cursor: pointer;
+        transition: color 0.2s;
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: inherit;
+    }
+
+    .footer-link:hover {
+        color: var(--primary);
+    }
+
+    .copyright {
+        width: 100%;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    .modal-content {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 600px;
+        max-height: 80vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        animation: modalFadeIn 0.3s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid var(--card-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: var(--card-bg);
+        z-index: 10;
+    }
+
+    .modal-header h2 {
+        margin: 0;
+        font-size: 20px;
+        color: var(--primary);
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 32px;
+        color: var(--text-muted);
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    .modal-close:hover {
+        color: var(--text-color);
+    }
+
+    .modal-body {
+        padding: 24px;
+        color: var(--text-color);
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    .modal-body p {
+        margin-bottom: 16px;
+    }
+
+    .modal-body ul, .modal-body ol {
+        margin-bottom: 16px;
+        padding-left: 20px;
+    }
+
+    .modal-body li {
+        margin-bottom: 8px;
+    }
+
+    .modal-body strong {
+        color: var(--primary);
+    }
 `;
